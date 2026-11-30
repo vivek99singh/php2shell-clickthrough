@@ -511,7 +511,7 @@
   "scene": "7. Secure Coder",
   "id": "sc2-07-simulate",
   "capture": "Service impact assessment: attack path, Simulate attack",
-  "do": "Click Simulate attack.",
+  "do": "Pause a second, then click Simulate attack.",
   "say": "It also shows the service impact. Let us simulate the attack.",
   "hotspot": [
    8.82,
@@ -525,8 +525,8 @@
   "scene": "7. Secure Coder",
   "id": "sc2-08-attack",
   "capture": "Attack path after Simulate attack (enlarged for readability)",
-  "do": "Point at the path, then click.",
-  "say": "The attack path: from the internet, through the network edge, a crafted exploit reaches the application through log4j-core 2.14.1, and moves on to the data, secrets and services behind it.",
+  "do": "Point at the four boxes from left to right, then click.",
+  "say": "Step one: an attacker on the internet sends an ordinary HTTPS request. Step two: it passes the network edge, because it looks like normal traffic. Step three: a crafted string reaches the application, and log4j-core 2.14.1 runs it: remote code execution. Step four: from there the attacker moves on to the database, the secrets and the services behind it. One outdated dependency opens that whole path. Now let us close it.",
   "hotspot": [
    2.29,
    31.65,

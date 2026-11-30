@@ -38,8 +38,8 @@ To replace one, save a new picture with the same name in `screens/`, then run `p
 | 32 | `sc2-04-filtered.png` | Point at the counts, then click. |
 | 33 | `sc2-05-finding.png` | Click the log4j finding. |
 | 34 | `sc2-06-summary.png` | Point at the problem summary, then click. |
-| 35 | `sc2-07-simulate.png` | Click Simulate attack. |
-| 36 | `sc2-08-attack.png` | Point at the path, then click. |
+| 35 | `sc2-07-simulate.png` | Pause a second, then click Simulate attack. |
+| 36 | `sc2-08-attack.png` | Point at the four boxes from left to right, then click. |
 | 37 | `sc2-09-fix.png` | Click Fix. |
 | 38 | `sc2-10-precheck.png` | Point at the pre-check, then click. |
 | 39 | `sc2-11-plan.png` | Click the version change. |

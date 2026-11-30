@@ -640,10 +640,10 @@
   "do": "Click the changed lines.",
   "say": "On GitHub the reviewer sees a small, clear change: log4j 2.14.1 becomes 2.26.1, two lines in pom.xml. It is reviewed like any other change.",
   "hotspot": [
-   2.25,
-   77.78,
-   96.5,
-   20.0
+   1.88,
+   43.33,
+   96.25,
+   19.44
   ],
   "mark": "#d9480f"
  },
@@ -654,10 +654,10 @@
   "do": "Click Merged.",
   "say": "The developer merges it.",
   "hotspot": [
-   2.25,
-   38.89,
-   7.75,
-   4.0
+   1.88,
+   37.33,
+   7.5,
+   4.44
   ],
   "mark": "#d9480f"
  },

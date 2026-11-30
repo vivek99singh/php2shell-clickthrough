@@ -31,7 +31,7 @@ To replace one, save a new picture with the same name in `screens/`, then run `p
 | 25 | `24b-storefront-fixed.png` | Click the green bar. |
 | 26 | `25-closed.png` | Point at Closed, then click. |
 | 27 | `26-issue-closed.png` | Point at Done and closed as completed. End of the PHP story. |
-| 28 | `22-sc-repo.png` | Click the repository name. |
+| 28 | `22-sc-repo.png` | Pause on the change of topic, then click the repository name. |
 | 29 | `sc2-01-home.png` | Click Re-scan Workspace. |
 | 30 | `sc2-02-scanned.png` | Click Packages. |
 | 31 | `sc2-03-packages.png` | Click the patch filter. |

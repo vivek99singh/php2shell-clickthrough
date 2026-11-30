@@ -413,8 +413,8 @@
   "scene": "7. Secure Coder",
   "id": "22-sc-repo",
   "capture": "GitHub: vivek99singh/ecommerce-app, the Java sample repository",
-  "do": "Click the repository name.",
-  "say": "That was a vulnerability in something already running, from the advisory to the closed ticket. It is cheaper to catch it while the developer is still writing code. For this part we use a different sample application: ecommerce-app, a small Java application, here in GitHub. Its pom.xml still uses log4j 2.14.1.",
+  "do": "Pause on the change of topic, then click the repository name.",
+  "say": "That closes the loop for a vulnerability that was already running in production: found, prioritized, fixed and proven. But fixing in production is the expensive end. The cheapest moment to stop a vulnerable library is before it ships, while the developer is still writing the code. That is the job of IBM Concert Secure Coder, which runs inside the developer's IDE. To show it, we switch to a second sample application: ecommerce-app, a small Java service, here in GitHub. Same kind of risk, different language: its pom.xml still pulls in log4j 2.14.1, the version behind Log4Shell. Let us open it the way a developer would.",
   "hotspot": [
    1.75,
    11.7,
@@ -428,7 +428,7 @@
   "id": "sc2-01-home",
   "capture": "Secure Coder Home in IBM Bob, pom.xml open, Re-scan Workspace",
   "do": "Click Re-scan Workspace.",
-  "say": "The developer opens this repository in the IDE, IBM Bob, where IBM Concert Secure Coder runs, and rescans the workspace. pom.xml is open on the right: log4j 2.14.1.",
+  "say": "Here it is in the developer's IDE, IBM Bob. Secure Coder is the panel on the left, and pom.xml is open on the right, with log4j 2.14.1. The developer starts with a fresh scan of the workspace.",
   "hotspot": [
    4.78,
    84.61,

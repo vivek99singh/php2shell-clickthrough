@@ -32,17 +32,23 @@ To replace one, save a new picture with the same name in `screens/`, then run `p
 | 26 | `25-closed.png` | Point at Closed, then click. |
 | 27 | `26-issue-closed.png` | Point at Done and closed as completed. End of the PHP story. |
 | 28 | `22-sc-repo.png` | Click the repository name. |
-| 29 | `22a-sc-overview.png` | Click Action required. |
-| 30 | `22a1-sc-packages.png` | Click the summary. |
-| 31 | `22a2-sc-critical.png` | Click the filters. |
-| 32 | `22b-sc-finding.png` | Click the log4j finding. |
-| 33 | `22c-sc-fix.png` | Click Fix. |
-| 34 | `22d-sc-precheck.png` | Click READY. |
-| 35 | `22e-sc-plan.png` | Click the version change. |
-| 36 | `22f-sc-proceed.png` | Click Proceed to execution. |
-| 37 | `22g-sc-createpr.png` | Click Create PR. |
-| 38 | `22h-sc-prcreated.png` | Click the PR link. |
-| 39 | `22i-sc-diff.png` | Click the changed lines. |
-| 40 | `22j-sc-merged.png` | Click Merged. |
-| 41 | `22l-sc-packages.png` | Click the summary. Screen 42 has the same Secure Coder flow as a video. |
-| 42 | `videos/secure-coder.mp4` | Video, about 100 seconds, of a live run: rescan, Log4Shell finding, Simulate attack, Fix to 2.26.1, PR 5, merge and rescan. Space pauses it. |
+| 29 | `sc2-01-home.png` | Click Re-scan Workspace. |
+| 30 | `sc2-02-scanned.png` | Click Packages. |
+| 31 | `sc2-03-packages.png` | Click the patch filter. |
+| 32 | `sc2-04-filtered.png` | Point at the counts, then click. |
+| 33 | `sc2-05-finding.png` | Click the log4j finding. |
+| 34 | `sc2-06-summary.png` | Point at the problem summary, then click. |
+| 35 | `sc2-07-simulate.png` | Click Simulate attack. |
+| 36 | `sc2-08-attack.png` | Point at the path, then click. |
+| 37 | `sc2-09-fix.png` | Click Fix. |
+| 38 | `sc2-10-precheck.png` | Point at the pre-check, then click. |
+| 39 | `sc2-11-plan.png` | Click the version change. |
+| 40 | `sc2-12-proceed.png` | Click Proceed to execution. |
+| 41 | `sc2-13-verified.png` | Point at the rescan, then click. |
+| 42 | `sc2-14-createpr.png` | Click Create PR. |
+| 43 | `sc2-15-prcreated.png` | Click the PR link. |
+| 44 | `sc2-16-diff.png` | Click the changed lines. |
+| 45 | `sc2-17-merged.png` | Click Merged. |
+| 46 | `sc2-18-rescan.png` | Point at 280, then click. |
+| 47 | `sc2-19-packages.png` | Click the summary. Screen 48 has the same flow as a video. |
+| 48 | `videos/secure-coder.mp4` | The video plays by itself, about 100 seconds. Space pauses it. |

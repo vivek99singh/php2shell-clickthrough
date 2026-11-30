@@ -2,7 +2,7 @@
 
 **A recorded, clickable demo of IBM Concert, plus a small kit to build your own.**
 
-The demo was made for the IBM Concert webinar *Turn IT risk into action* (2 December 2026). It follows one critical vulnerability from the advisory to a merged fix and a closed finding, in 41 real screens and about 14 minutes.
+The demo was made for the IBM Concert webinar *Turn IT risk into action* (2 December 2026). It follows one critical vulnerability from the advisory to a merged fix and a closed finding, in 47 real screens and about 15 minutes, plus a video of the Secure Coder part.
 
 ![Four screens from the demo: blast radius, workflow output, closed findings and Secure Coder](docs/preview.jpg)
 
@@ -81,11 +81,12 @@ flowchart LR
 | **4. Prioritize** | 11–12 | Same CVE, different risk: the storefront scores 10, internal reports 4.7, because of business context. |
 | **5. Act** | 13–22 | A ticket goes to the owner, and a Concert workflow opens a pull request with scan evidence. |
 | **6. Proof** | 23–27 | Merge, rebuild and redeploy. The next scan no longer finds the CVE, so Concert closes the finding, and the ticket is closed. |
-| **7. Secure Coder** | 28–41 | Shift left: IBM Concert Secure Coder, inside IBM Bob, fixes Log4Shell in a Java app before it ships, from the scan to the merged pull request and the rescan. |
+| **7. Secure Coder** | 28–47 | Shift left: IBM Concert Secure Coder, inside IBM Bob, fixes Log4Shell in a Java app before it ships: rescan, Simulate attack, Fix, pull request, merge and the rescan after it. |
+| **8. Secure Coder video** | 48 | The same Secure Coder flow as one video of about 100 seconds, from the same run, so the screens and the video match. |
 
-**Where it was recorded:** IBM Concert 3.1.0, with the GitHub repositories `storefront-php` and `ecommerce-app`, on 25 and 26 November 2026.
+**Where it was recorded:** IBM Concert 3.1.0, with the GitHub repositories `storefront-php` and `ecommerce-app`, on 25 and 26 November 2026. Scenes 7 and 8 were recorded on 30 November 2026, in one run.
 
-**Honest about edits:** every screen is from a real run. A few were lightly cleaned for clarity: an old commit message hidden, a toast or floating button removed, an inaccurate table in a generated pull request description hidden. No result was changed.
+**Honest about edits:** every screen is from a real run. A few were lightly cleaned for clarity: an old commit message hidden, a toast or floating button removed, an inaccurate table in a generated pull request description hidden. On screen 36 the attack path is shown enlarged, because it is too small to read in the side panel. No result was changed.
 
 ---
 

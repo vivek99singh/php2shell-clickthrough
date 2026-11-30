@@ -425,183 +425,267 @@
  },
  {
   "scene": "7. Secure Coder",
-  "id": "22a-sc-overview",
-  "capture": "Secure Coder overview in IBM Bob: 289 issues",
-  "do": "Click Action required.",
-  "say": "The developer opens this repository in the IDE, IBM Bob, where IBM Concert Secure Coder runs. One scan: 289 security issues in ecommerce-app.",
+  "id": "sc2-01-home",
+  "capture": "Secure Coder Home in IBM Bob, pom.xml open, Re-scan Workspace",
+  "do": "Click Re-scan Workspace.",
+  "say": "The developer opens this repository in the IDE, IBM Bob, where IBM Concert Secure Coder runs, and rescans the workspace. pom.xml is open on the right: log4j 2.14.1.",
   "hotspot": [
-   8.9,
-   67.9,
-   74.7,
-   18
+   4.78,
+   84.61,
+   29.56,
+   5.91
   ],
   "mark": "#ffd60a"
  },
  {
   "scene": "7. Secure Coder",
-  "id": "22a1-sc-packages",
-  "capture": "Packages before the fix: 42 critical, 128 high, 103 medium, 15 low",
-  "do": "Click the summary.",
-  "say": "In Packages, the vulnerable libraries: 42 critical, 128 high, 103 medium and 15 low.",
+  "id": "sc2-02-scanned",
+  "capture": "Scan complete: 289 security issues",
+  "do": "Click Packages.",
+  "say": "One scan: 289 security issues in ecommerce-app. Most of them are in open-source packages, so we go to Packages.",
   "hotspot": [
-   4.9,
-   50,
-   41.4,
-   7.1
+   28.15,
+   17.36,
+   8.22,
+   5.79
   ],
   "mark": "#ffd60a"
  },
  {
   "scene": "7. Secure Coder",
-  "id": "22a2-sc-critical",
-  "capture": "Packages, filtered With Patch: 41 critical, 123 high, 97 medium, 14 low",
-  "do": "Click the filters.",
-  "say": "That is a lot to start with. So the developer filters on what can be fixed today, where a patch is available: 41 critical, 123 high, 97 medium and 14 low. Critical first.",
+  "id": "sc2-03-packages",
+  "capture": "Packages: 42 critical, 128 high, 103 medium, 15 low",
+  "do": "Click the patch filter.",
+  "say": "In Packages, the vulnerable libraries: 42 critical, 128 high, 103 medium and 15 low. That is a lot to start with.",
   "hotspot": [
-   4.9,
-   33.1,
-   41.4,
-   24
+   17.78,
+   40.27,
+   10.37,
+   3.82
   ],
   "mark": "#ffd60a"
  },
  {
   "scene": "7. Secure Coder",
-  "id": "22b-sc-finding",
-  "capture": "Packages tab: log4j-core 2.14.1, CVE-2021-44228, with pom.xml",
+  "id": "sc2-04-filtered",
+  "capture": "Filtered With Patch: 41 critical",
+  "do": "Point at the counts, then click.",
+  "say": "So the developer filters on what can be fixed today, with a patch available: 41 critical, sorted by severity.",
+  "hotspot": [
+   4.85,
+   54.8,
+   29.49,
+   9.24
+  ],
+  "mark": "#ffd60a"
+ },
+ {
+  "scene": "7. Secure Coder",
+  "id": "sc2-05-finding",
+  "capture": "log4j-core 2.14.1, CVE-2021-44228, Critical, Patch available",
   "do": "Click the log4j finding.",
-  "say": "One of them is log4j-core 2.14.1: Log4Shell, CVE-2021-44228. On the right you can see the exact line in pom.xml.",
+  "say": "One of them is log4j-core 2.14.1: Log4Shell, CVE-2021-44228, critical, with a patch available.",
   "hotspot": [
-   5,
-   47.4,
-   41.3,
-   15.4
+   4.85,
+   72.04,
+   29.49,
+   25.25
   ],
   "mark": "#ffd60a"
  },
  {
   "scene": "7. Secure Coder",
-  "id": "22c-sc-fix",
-  "capture": "Risk & impact, root cause, Fix button",
+  "id": "sc2-06-summary",
+  "capture": "Problem summary of the finding",
+  "do": "Point at the problem summary, then click.",
+  "say": "Secure Coder explains it in plain words: remote code execution when logs contain an attacker-controlled string.",
+  "hotspot": [
+   6.4,
+   54.43,
+   26.4,
+   23.89
+  ],
+  "mark": "#ffd60a"
+ },
+ {
+  "scene": "7. Secure Coder",
+  "id": "sc2-07-simulate",
+  "capture": "Service impact assessment: attack path, Simulate attack",
+  "do": "Click Simulate attack.",
+  "say": "It also shows the service impact. Let us simulate the attack.",
+  "hotspot": [
+   8.82,
+   88.42,
+   9.09,
+   3.82
+  ],
+  "mark": "#ffd60a"
+ },
+ {
+  "scene": "7. Secure Coder",
+  "id": "sc2-08-attack",
+  "capture": "Attack path after Simulate attack (enlarged for readability)",
+  "do": "Point at the path, then click.",
+  "say": "The attack path: from the internet, through the network edge, a crafted exploit reaches the application through log4j-core 2.14.1, and moves on to the data, secrets and services behind it.",
+  "hotspot": [
+   2.29,
+   31.65,
+   95.35,
+   31.03
+  ],
+  "mark": "#ffd60a"
+ },
+ {
+  "scene": "7. Secure Coder",
+  "id": "sc2-09-fix",
+  "capture": "Risk and impact, root cause analysis, Fix button",
   "do": "Click Fix.",
-  "say": "It explains the risk in plain words and the root cause: a hard-coded version in pom.xml. Then one click: Fix.",
+  "say": "It explains the risk, and the root cause: log4j-core 2.14.1 is declared in pom.xml. One click on Fix.",
   "hotspot": [
-   40,
-   92.2,
-   5.6,
-   5.6
+   29.83,
+   93.23,
+   2.96,
+   3.57
   ],
   "mark": "#ffd60a"
  },
  {
   "scene": "7. Secure Coder",
-  "id": "22d-sc-precheck",
-  "capture": "Pre-check: READY FOR EXECUTION",
-  "do": "Click READY.",
-  "say": "Before it changes anything, it checks the workspace, the build tools and the registries. Verdict: ready.",
+  "id": "sc2-10-precheck",
+  "capture": "Pre-check phase",
+  "do": "Point at the pre-check, then click.",
+  "say": "Before it changes anything, it checks the workspace and confirms the target version against deps.dev and Maven Central. This phase makes no branch or file changes.",
   "hotspot": [
-   7.5,
-   63,
-   33.1,
-   4.8
+   6.2,
+   32.51,
+   25.32,
+   25.37
   ],
   "mark": "#ffd60a"
  },
  {
   "scene": "7. Secure Coder",
-  "id": "22e-sc-plan",
-  "capture": "Plan: log4j-core 2.14.1 to 2.17.1 on a new branch",
+  "id": "sc2-11-plan",
+  "capture": "Plan: new branch, log4j-core 2.14.1 to 2.26.1",
   "do": "Click the version change.",
-  "say": "Then it shows the plan: a new branch, and log4j-core from 2.14.1 to 2.17.1. Nothing happens until the developer agrees.",
+  "say": "Then it shows the plan: a fresh branch, and log4j-core from 2.14.1 to 2.26.1 in pom.xml, then build and rescan. Nothing has changed yet.",
   "hotspot": [
-   7.5,
-   71.4,
-   33.2,
-   5.7
+   8.96,
+   48.03,
+   20.67,
+   5.54
   ],
   "mark": "#ffd60a"
  },
  {
   "scene": "7. Secure Coder",
-  "id": "22f-sc-proceed",
+  "id": "sc2-12-proceed",
   "capture": "Proceed to execution",
   "do": "Click Proceed to execution.",
   "say": "The developer clicks Proceed.",
   "hotspot": [
-   7.5,
-   64.1,
-   12.1,
-   4.5
+   7.34,
+   50.86,
+   11.58,
+   4.43
   ],
   "mark": "#ffd60a"
  },
  {
   "scene": "7. Secure Coder",
-  "id": "22g-sc-createpr",
-  "capture": "Verified: READY FOR PULL REQUEST, Create PR",
+  "id": "sc2-13-verified",
+  "capture": "Rescan: critical 42 to 40; commit done",
+  "do": "Point at the rescan, then click.",
+  "say": "In about a minute it has made the branch, edited pom.xml, built the project and rescanned it: critical findings from 42 to 40. The fix is committed, and the secrets scan is clean.",
+  "hotspot": [
+   8.96,
+   42.49,
+   20.67,
+   16.01
+  ],
+  "mark": "#ffd60a"
+ },
+ {
+  "scene": "7. Secure Coder",
+  "id": "sc2-14-createpr",
+  "capture": "Create PR",
   "do": "Click Create PR.",
-  "say": "In about 40 seconds it has edited pom.xml, compiled the project and rescanned it. Ready for a pull request. Create PR.",
+  "say": "Next step: the pull request.",
   "hotspot": [
-   7.5,
-   64.4,
-   7.3,
-   4.4
+   7.34,
+   56.53,
+   7.0,
+   4.31
   ],
   "mark": "#ffd60a"
  },
  {
   "scene": "7. Secure Coder",
-  "id": "22h-sc-prcreated",
-  "capture": "Pull request #4 created",
+  "id": "sc2-15-prcreated",
+  "capture": "The PR is open: ecommerce-app pull 5",
   "do": "Click the PR link.",
-  "say": "Pull request 4 is open in ecommerce-app, on its own branch.",
+  "say": "Pull request 5 is open in ecommerce-app, on its own branch, with the scan evidence in its description.",
   "hotspot": [
-   7.5,
-   47.2,
-   33.2,
-   5.7
+   7.27,
+   34.48,
+   22.36,
+   7.39
   ],
   "mark": "#ffd60a"
  },
  {
   "scene": "7. Secure Coder",
-  "id": "22i-sc-diff",
-  "capture": "GitHub PR #4, files changed",
+  "id": "sc2-16-diff",
+  "capture": "GitHub PR 5, files changed: 2.14.1 to 2.26.1",
   "do": "Click the changed lines.",
-  "say": "On GitHub the reviewer sees a small, clear change: log4j 2.14.1 becomes 2.17.1. It is reviewed like any other change.",
+  "say": "On GitHub the reviewer sees a small, clear change: log4j 2.14.1 becomes 2.26.1, two lines in pom.xml. It is reviewed like any other change.",
   "hotspot": [
-   26.9,
-   69.4,
-   70.6,
-   19.4
+   2.25,
+   77.78,
+   96.5,
+   20.0
   ],
   "mark": "#d9480f"
  },
  {
   "scene": "7. Secure Coder",
-  "id": "22j-sc-merged",
-  "capture": "GitHub PR #4: Merged",
+  "id": "sc2-17-merged",
+  "capture": "GitHub PR 5: Merged",
   "do": "Click Merged.",
   "say": "The developer merges it.",
   "hotspot": [
-   2.5,
-   33.3,
-   7.5,
-   4.7
+   2.25,
+   38.89,
+   7.75,
+   4.0
   ],
   "mark": "#d9480f"
  },
  {
   "scene": "7. Secure Coder",
-  "id": "22l-sc-packages",
-  "capture": "Packages after: 40 critical, log4j-core 2.17.1",
-  "do": "Click the summary. Screen 42 has the same Secure Coder flow as a video.",
-  "say": "And the proof: after the merge, a rescan. Now it is 40 critical, 127 high, 102 medium and 15 low. Before, it was 42 critical. The two critical Log4Shell findings are gone; the vulnerable version was caught before it shipped. So: Concert proves the fix in what is running, and Secure Coder stops the next one before it ships. Let’s go back to the slides.",
+  "id": "sc2-18-rescan",
+  "capture": "Rescan after the merge: 280 issues",
+  "do": "Point at 280, then click.",
+  "say": "And the proof: after the merge, a rescan. 289 issues are now 280.",
   "hotspot": [
-   5.2,
-   52.8,
-   43.7,
-   7.6
+   4.85,
+   43.47,
+   29.49,
+   13.42
+  ],
+  "mark": "#ffd60a"
+ },
+ {
+  "scene": "7. Secure Coder",
+  "id": "sc2-19-packages",
+  "capture": "Packages after: 40 critical, 127 high, 97 medium, 15 low",
+  "do": "Click the summary. Screen 48 has the same flow as a video.",
+  "say": "Now it is 40 critical, 127 high, 97 medium and 15 low. Before, it was 42 critical. The vulnerable version was caught before it shipped. So: Concert proves the fix in what is running, and Secure Coder stops the next one before it ships. Let us go back to the slides.",
+  "hotspot": [
+   4.85,
+   54.8,
+   29.49,
+   9.24
   ],
   "mark": "#ffd60a"
  },

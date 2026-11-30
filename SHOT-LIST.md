@@ -44,4 +44,5 @@ To replace one, save a new picture with the same name in `screens/`, then run `p
 | 38 | `22h-sc-prcreated.png` | Click the PR link. |
 | 39 | `22i-sc-diff.png` | Click the changed lines. |
 | 40 | `22j-sc-merged.png` | Click Merged. |
-| 41 | `22l-sc-packages.png` | Click the summary. This is the last screen. |
+| 41 | `22l-sc-packages.png` | Click the summary. Screen 42 has the same Secure Coder flow as a video. |
+| 42 | `videos/secure-coder.mp4` | Video, about 80 seconds: screens 28 to 41 in one run, with scrolling and Simulate attack. Space pauses it. |

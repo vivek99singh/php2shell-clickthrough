@@ -595,7 +595,7 @@
   "scene": "7. Secure Coder",
   "id": "22l-sc-packages",
   "capture": "Packages after: 40 critical, log4j-core 2.17.1",
-  "do": "Click the summary. This is the last screen.",
+  "do": "Click the summary. Screen 42 has the same Secure Coder flow as a video.",
   "say": "And the proof: after the merge, a rescan. Now it is 40 critical, 127 high, 102 medium and 15 low. Before, it was 42 critical. The two critical Log4Shell findings are gone; the vulnerable version was caught before it shipped. So: Concert proves the fix in what is running, and Secure Coder stops the next one before it ships. Let’s go back to the slides.",
   "hotspot": [
    5.2,
@@ -604,5 +604,14 @@
    7.6
   ],
   "mark": "#ffd60a"
+ },
+ {
+  "scene": "8. Secure Coder video",
+  "id": "42-sc-video",
+  "video": "videos/secure-coder.mp4",
+  "capture": "Video of screens 28 to 41: Secure Coder from the repository to the rescan after the merge",
+  "do": "The video plays by itself. Space pauses it.",
+  "hotspot": null,
+  "say": "Shift left: the same story in the IDE. The developer opens ecommerce-app in IBM Bob, filters Packages on what can be fixed today, and opens Log4Shell in log4j-core 2.14.1. Secure Coder shows the attack path, from the internet to the application and on to the data, then the risk and the root cause: a hard-coded version in pom.xml. One click on Fix: it checks the workspace, shows the plan to move to 2.17.1, makes the change, builds and rescans, and opens a pull request. The reviewer sees a small change, merges it, and the rescan proves it: the two critical Log4Shell findings are gone, before the code ships."
  }
 ]

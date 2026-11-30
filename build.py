@@ -9,6 +9,7 @@ Usage:
 Settings can also live in deck.json next to this file: {"title": "...", "out": "..."}.
 Missing screens become placeholders, so you can build before every picture exists.
 hotspot = [left, top, width, height] in percent of the screenshot; null = no hotspot.
+video = "videos/x.mp4" plays a video on that screen instead of a screenshot (embedded too).
 """
 import argparse, base64, html, io, json, pathlib, shutil, subprocess, tempfile
 
@@ -42,6 +43,11 @@ def to_jpeg(f: pathlib.Path) -> bytes:
 shots = json.loads((root / "shots.json").read_text())
 missing = []
 for s in shots:
+    if s.get("video"):
+        v = root / s["video"]
+        if v.exists():
+            s["video"] = "data:video/mp4;base64," + base64.b64encode(v.read_bytes()).decode(); s["img"] = None; continue
+        missing.append(s["video"]); s.pop("video"); s["img"] = None; continue
     f = next((p for e in ("png", "jpg", "jpeg") if (p := root / "screens" / f"{s['id']}.{e}").exists()), None)
     if not f:
         missing.append(s["id"]); s["img"] = None; continue

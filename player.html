@@ -12,7 +12,7 @@ button:active:not(:disabled){transform:scale(.97)}
 @media(hover:hover) and (pointer:fine){button:not(.hot):hover:not(:disabled){background:#525252}#next:hover:not(:disabled),button[aria-current=true]:hover{background:#0050e6}}button:focus-visible,.hot:focus-visible{outline:2px solid #fff;outline-offset:2px}
 button[aria-current=true],#next{background:#0f62fe}button:disabled{opacity:.4;cursor:default}
 main{position:relative;display:flex;align-items:center;justify-content:center;min-width:0}
-#stage{position:relative}#stage img{display:block;user-select:none;-webkit-user-drag:none}
+#stage{position:relative}#stage img,#stage video{display:block;user-select:none;-webkit-user-drag:none}
 .ph{width:min(900px,92vw);padding:60px 40px;background:#262626;border:2px dashed #6f6f6f;text-align:center}
 .hot{position:absolute;padding:0;border:0;box-sizing:border-box;--c:#ffd60a;--n:22px;--t:4px;background:
 linear-gradient(var(--c) 0 0) 0 0/var(--n) var(--t),linear-gradient(var(--c) 0 0) 0 0/var(--t) var(--n),
@@ -51,6 +51,7 @@ body.bare{grid-template-rows:minmax(0,1fr)}body.bare header,body.bare footer{dis
 <tr><td><kbd>N</kbd></td><td>Speaker notes (what to say)</td></tr>
 <tr><td><kbd>H</kbd></td><td>Hide or show the top and bottom bars</td></tr>
 <tr><td><kbd>F</kbd></td><td>Full screen on or off</td></tr>
+<tr><td><kbd>Space</kbd></td><td>Pause or play a video screen</td></tr>
 <tr><td><kbd>Home</kbd></td><td>First screen</td></tr>
 <tr><td><kbd>E</kbd></td><td>Edit mode: drag a box on the screen to get its hotspot values</td></tr>
 <tr><td><kbd>?</kbd></td><td>This help</td></tr>
@@ -64,9 +65,10 @@ const S=/*SHOTS*/[],TITLE=/*TITLEJS*/"",$=q=>document.getElementById(q);let i=0,
 $('title').textContent=TITLE;
 const scenes=[...new Set(S.map(s=>s.scene))];
 scenes.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>go(S.findIndex(s=>s.scene===n));$('scenes').append(b)});
-function fit(){const im=$('stage').querySelector('img');if(!im||!im.naturalWidth)return;const m=document.querySelector('main'),k=Math.min(m.clientWidth/im.naturalWidth,m.clientHeight/im.naturalHeight);im.style.width=im.naturalWidth*k+'px';im.style.height=im.naturalHeight*k+'px'}
+function fit(){const im=$('stage').querySelector('img,video');if(!im)return;const w=im.naturalWidth||im.videoWidth,h=im.naturalHeight||im.videoHeight;if(!w)return;const m=document.querySelector('main'),k=Math.min(m.clientWidth/w,m.clientHeight/h);im.style.width=w*k+'px';im.style.height=h*k+'px'}
 function go(n,last){k=0;i=Math.max(0,Math.min(S.length-1,n));const s=S[i],st=$('stage');st.replaceChildren();
-if(s.img){const im=new Image();im.alt=s.do;im.onload=fit;im.src=s.img;st.append(im);
+if(s.video){const v=document.createElement('video');v.src=s.video;v.muted=true;v.playsInline=true;v.autoplay=true;v.setAttribute('aria-label',s.do);v.onloadedmetadata=fit;v.onclick=()=>v.paused?v.play():v.pause();st.append(v)}
+else if(s.img){const im=new Image();im.alt=s.do;im.onload=fit;im.src=s.img;st.append(im);
 if(last&&s.steps)k=s.steps.length-1;mark()}
 else{const d=document.createElement('div');d.className='ph';d.textContent='Screenshot needed: '+s.id+'.png. '+(s.capture||'');st.append(d)}
 $('do').textContent=s.do;$('notes').textContent=s.say||'';$('count').textContent=(i+1)+' / '+S.length;$('back').disabled=!i;$('next').disabled=i===S.length-1;
@@ -93,7 +95,7 @@ try{navigator.clipboard.writeText(txt).then(()=>$('out').append(' copied'),()=>{
 $('back').onclick=back;$('hide').onclick=()=>bars(true);$('fs').onclick=fs;document.addEventListener('fullscreenchange',fsLabel);document.addEventListener('webkitfullscreenchange',fsLabel);$('show').onclick=()=>bars(false);$('next').onclick=fwd;$('note').onclick=()=>toggle('notes');$('help-b').onclick=()=>toggle('help');
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;
 if(e.key==='ArrowRight'||e.key==='PageDown')fwd();else if(e.key==='ArrowLeft'||e.key==='PageUp')back();else if(e.key==='n'||e.key==='N')toggle('notes');
-else if(e.key==='?')toggle('help');else if(e.key==='h'||e.key==='H')bars();else if(e.key==='f'||e.key==='F')fs();else if(e.key==='e'||e.key==='E')edit();else if(e.key==='Escape'){if(editing)edit();$('help').hidden=true}else if(e.key==='Home')go(0)});
+else if(e.key===' '){const v=$('stage').querySelector('video');if(v){e.preventDefault();v.paused?v.play():v.pause()}}else if(e.key==='?')toggle('help');else if(e.key==='h'||e.key==='H')bars();else if(e.key==='f'||e.key==='F')fs();else if(e.key==='e'||e.key==='E')edit();else if(e.key==='Escape'){if(editing)edit();$('help').hidden=true}else if(e.key==='Home')go(0)});
 addEventListener('resize',fit);addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n&&n-1!==i)go(n-1)});
 try{if(localStorage.getItem('bare'))bars(true)}catch(e){}
 go((parseInt(location.hash.slice(1))||1)-1);

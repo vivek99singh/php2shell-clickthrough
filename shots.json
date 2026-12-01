@@ -694,7 +694,7 @@
   "id": "42-sc-video",
   "video": "videos/secure-coder.mp4",
   "capture": "Video of a live run on 30 November 2026: Secure Coder from the rescan to the merged pull request and the rescan after it",
-  "do": "The video plays by itself, about 100 seconds. Space pauses it.",
+  "do": "The video plays by itself, about 90 seconds. Space pauses it.",
   "hotspot": null,
   "say": "Shift left: the same story in the IDE, recorded end to end. The developer rescans ecommerce-app in IBM Bob: 289 issues. Packages, filtered on what can be fixed today, shows Log4Shell in log4j-core 2.14.1. Secure Coder simulates the attack path, from the internet to the application and on to the data, then shows the risk and the root cause: a hard-coded version in pom.xml. One click on Fix: it checks the workspace, plans the move to 2.26.1 on a new branch, builds, rescans, and opens pull request 5. The reviewer sees a two-line change and merges it. The rescan after the merge proves it: 289 issues down to 280, and critical from 42 to 40, before the code ships."
  }

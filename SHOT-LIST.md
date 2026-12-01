@@ -51,4 +51,4 @@ To replace one, save a new picture with the same name in `screens/`, then run `p
 | 45 | `sc2-17-merged.png` | Click Merged. |
 | 46 | `sc2-18-rescan.png` | Point at 280, then click. |
 | 47 | `sc2-19-packages.png` | Click the summary. Screen 48 has the same flow as a video. |
-| 48 | `videos/secure-coder.mp4` | The video plays by itself, about 100 seconds. Space pauses it. |
+| 48 | `videos/secure-coder.mp4` | The video plays by itself, about 90 seconds. Space pauses it. |

@@ -190,7 +190,7 @@
   "id": "11-reports-risk",
   "capture": "Internal reports finding: CVSS 9.8, environmental 0.38, risk 4.7, Priority 3",
   "do": "Point at Priority 3, risk 4.7. Pause two seconds, then click.",
-  "say": "Now the same vulnerability on the reporting tool. The same CVSS, 9.8. But this application is internal, with low criticality. The risk score is 4.7. Priority 3. Same CVE. Same CVSS. Two very different priorities. If you rank by CVSS alone, both of these sit at the top of your list. With Concert, the team knows to fix the storefront first. The reporting tool is not forgotten. It simply comes next.",
+  "say": "Now the same vulnerability on the reporting tool. The same CVSS, 9.8. But this application is internal, with low criticality. The risk score is 4.7. Priority 3. Same CVE. Same CVSS. Two very different priorities. If you rank by CVSS alone, both of these sit at the top of your list. With Concert, the team knows to fix the storefront first. The reporting tool is not forgotten. It simply comes next. This is the Concert risk score: it adds business context to the CVSS. Proof of exploitability, which you saw on the slides, would go one step further and check whether this CVE can actually be exploited in this environment.",
   "hotspot": [
    6.25,
    57.78,

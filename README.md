@@ -2,7 +2,7 @@
 
 **A recorded, clickable demo of IBM Concert, plus a small kit to build your own.**
 
-The demo was made for the IBM Concert webinar *Turn IT risk into action* (2 December 2026). It follows one critical vulnerability from the advisory to a merged fix and a closed finding, in 47 real screens and about 15 minutes, plus a video of the Secure Coder part.
+The demo was made for the IBM Concert webinar *Turn IT risk into action* (2 December 2026). It follows one critical vulnerability in production from the advisory to a merged fix and a closed finding, then catches a second one in the developer's IDE before it ships. 47 real screens, about 15 minutes, plus a video of the Secure Coder part.
 
 ![Four screens from the demo: blast radius, workflow output, closed findings and Secure Coder](docs/preview.jpg)
 
@@ -71,7 +71,7 @@ A critical PHP vulnerability, **PHP2SHELL (CVE-2026-109618)**, hits two applicat
 ```mermaid
 flowchart LR
   A[1. Problem] --> B[2. Scan] --> C[3. Understand] --> D[4. Prioritize] --> E[5. Act] --> F[6. Proof]
-  F -.-> G[7. Secure Coder]
+  F -.-> G[7. Secure Coder] --> H[8. Secure Coder video]
 ```
 
 | Scene | Screens | What the audience sees |
@@ -108,6 +108,7 @@ flowchart LR
 | **`click-through.html`** | The finished demo. **The only file you need to share.** |
 | `shots.json` | The script: one entry per screen, with what to click and what to say. |
 | `screens/` | The screenshots, named `<id>.png`, one per entry in `shots.json`. |
+| `videos/` | Videos for screens that play a video instead of a screenshot (screen 48). Embedded into `click-through.html` too. |
 | `player.html` | The player template: layout, keys and highlight. |
 | `build.py` | Builds `click-through.html` from the three above. |
 | `deck.json` | Settings: the title and the output file name. |
@@ -174,6 +175,7 @@ Decide the story first: the problem, 4–7 scenes, and the one thing each scene 
 | `hotspot` | `[left, top, width, height]` of the highlight, in **percent** of the screenshot. `null` for none. |
 | `mark` | Highlight colour: `#ffd60a` (yellow) on dark screens, `#d9480f` (orange) on light ones. |
 | `steps` | Optional. Several highlights on one screen, shown one after another. A list of hotspots, used instead of `hotspot`. |
+| `video` | Optional. A path such as `"videos/demo.mp4"`: the screen plays this video instead of a screenshot. Space or a click pauses it. |
 
 > **Tip:** build now, before you have any screenshots. Missing screens show as placeholders with their `capture` text, so you can rehearse the flow first.
 
@@ -203,7 +205,7 @@ Save each picture as `screens/<id>.png`.
 
 ### Step 6: Share it
 
-Share **only `click-through.html`**: on Box, a shared drive, Slack or by email. It is one file of about 10–15 MB, and it opens in any browser with nothing to install. To point someone at one screen, add `#<number>` to the end of the link.
+Share **only `click-through.html`**: on Box, a shared drive or Slack. It is one file of about 30 MB with the video, too large for most email, and it opens in any browser with nothing to install. To point someone at one screen, add `#<number>` to the end of the link.
 
 ---
 

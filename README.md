@@ -87,8 +87,6 @@ flowchart LR
 
 **Where it was recorded:** IBM Concert 3.1.0, with the GitHub repositories `storefront-php` and `ecommerce-app`, on 25 and 26 November 2026. Scenes 7 and 8 were recorded on 30 November 2026, in one run.
 
-**Honest about edits:** every screen is from a real run. A few were lightly cleaned for clarity: an old commit message hidden, a toast or floating button removed, an inaccurate table in a generated pull request description hidden. On screen 36 the attack path is shown enlarged, because it is too small to read in the side panel. No result was changed.
-
 ---
 
 ## How it works

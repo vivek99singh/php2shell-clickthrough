@@ -50,6 +50,7 @@ Use it as a safe backup for a live demo, as the demo itself, or as something peo
 | **←** | Back |
 | **H** or **Hide bars** | Hide the top and bottom bars, so only the screen shows. **H** or **Show bars** brings them back. |
 | **F** or **Full screen** | Full screen on or off. **Esc** also leaves full screen. |
+| **Space** or click the video | Pause or play the video on screen 48 |
 | **N** | Speaker notes: what to say on this screen |
 | **Home** | First screen |
 | **?** | Help |
